@@ -1,11 +1,14 @@
 // command-inject.js
-const { exec } = require('child_process');
+const { execFile } = require('child_process');
 
 // 直接拼接用户输入到系统命令，无过滤
 function getFileInfo(userInput) {
     // 漏洞：用户可控参数直接拼接shell命令
-    const cmd = `cat ${userInput}`;
-    exec(cmd, (err, stdout) => {
+    execFile('cat', [userInput], (err, stdout) => {
+        if (err) {
+            console.error('Error:', err);
+            return;
+        }
         console.log(stdout);
     });
 }
